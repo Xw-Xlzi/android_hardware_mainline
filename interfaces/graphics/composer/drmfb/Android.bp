@@ -6,10 +6,7 @@ cc_binary {
     relative_install_path: "hw",
     vendor: true,
     init_rc: ["android.hardware.graphics.composer@2.1-service.drmfb.rc"],
-    vintf_fragments: select(soong_config_variable("drmfb_composer", "include_vintf_fragments"), {
-        false: [],
-        default: ["android.hardware.graphics.composer@2.1-service.drmfb.xml"],
-    }),
+    vintf_fragments: ["android.hardware.graphics.composer@2.1-service.drmfb.xml"],
 
     srcs: [
         "DrmComposer.cpp",
@@ -21,22 +18,9 @@ cc_binary {
         "DrmVsyncThread.cpp",
         "GraphicsThread.cpp",
         "service.cpp",
-    ] + select(soong_config_variable("drmfb_composer", "uses_minigbm"), {
-        true: ["DrmFramebufferMinigbm.cpp"],
-        default: [],
-    }),
-
-    cflags: select(soong_config_variable("drmfb_composer", "uses_minigbm"), {
-        true: ["-DUSE_MINIGBM"],
-        default: [],
-    }),
+    ],
 
     header_libs: ["android.hardware.graphics.composer@2.1-hal"],
-
-    include_dirs: select(soong_config_variable("drmfb_composer", "uses_minigbm"), {
-        true: ["external/minigbm/cros_gralloc"],
-        default: [],
-    }),
 
     shared_libs: [
         "libbase",
